@@ -1,0 +1,20 @@
+# Environment Configuration Template
+# Copy this file to .env and update the values for docker-compose
+
+# Security Configuration
+SECRET_KEY=your-super-secret-key-change-this-in-production-make-it-long-and-random
+
+# Database Configuration
+DB_SERVER=115.127.158.186
+DB_NAME=ZAKTOLL
+DB_USER=exemptadmin
+DB_PASSWORD=KFZ=123P
+DB_DRIVER=ODBC Driver 18 for SQL Server
+
+# API Configuration
+API_HOST=0.0.0.0
+API_PORT=2000
+
+# Docker Configuration
+CONTAINER_NAME=exempt-list-api
+HOST_PORT=2000

@@ -1,0 +1,59 @@
+services:
+  exempt-api:
+    build: .
+    container_name: exempt-list-api
+    ports:
+      - "2000:2000"
+    environment:
+      # Security Configuration
+      - SECRET_KEY=${SECRET_KEY:-your-super-secret-key-change-this-in-production}
+      
+      # Database Configuration
+      - DB_SERVER=${DB_SERVER:-115.127.158.186}
+      - DB_NAME=${DB_NAME:-ZAKTOLL}
+      - DB_USER=${DB_USER:-exemptadmin}
+      - DB_PASSWORD=${DB_PASSWORD:-KFZ=123P}
+      - DB_DRIVER=${DB_DRIVER:-ODBC Driver 18 for SQL Server}
+      
+      # API Configuration
+      - API_HOST=${API_HOST:-0.0.0.0}
+      - API_PORT=${API_PORT:-2000}
+    
+    # Health check configuration
+    healthcheck:
+      test: ["CMD", "curl", "-f", "http://localhost:2000/health"]
+      interval: 30s
+      timeout: 10s
+      retries: 3
+      start_period: 40s
+    
+    # Restart policy
+    restart: unless-stopped
+    
+    # Resource limits
+    deploy:
+      resources:
+        limits:
+          memory: 512M
+        reservations:
+          memory: 256M
+    
+    # Logging configuration
+    logging:
+      driver: "json-file"
+      options:
+        max-size: "10m"
+        max-file: "3"
+    
+    # Optional: Use external network
+    # networks:
+    #   - exempt-api-network
+
+# Optional: Create external network
+# networks:
+#   exempt-api-network:
+#     driver: bridge
+
+# Optional: Add volumes for persistent data
+# volumes:
+#   app-logs:
